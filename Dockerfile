@@ -1,32 +1,27 @@
 # Etapa de build
 FROM golang:1.22-alpine AS builder
 
-# Definindo o diretório de trabalho como /app
 WORKDIR /app
 
-# Copia os diretórios completos preservando a estrutura do repositório
-# Supondo que o contexto de build seja a raiz do repositório
-COPY whodo-api-categories ./whodo-api-categories
-COPY whodo-api-common   ./whodo-api-common
-
-# Define o diretório de trabalho para o módulo categories
-WORKDIR /app/whodo-api-categories
-
-# Agora, o replace "replace GoModuleCommon => ../whodo-api-common" será resolvido corretamente
+# Copie os arquivos de dependências (assumindo que go.mod e go.sum estão na raiz)
+COPY go.mod go.sum ./
 RUN go mod download
 
-# Compila a aplicação
-RUN CGO_ENABLED=0 GOOS=linux go build -o myapp ./cmd/myapp
+# Copie o restante do código fonte
+COPY . .
 
-# Etapa final: cria a imagem leve
+# Compile a aplicação; ajuste o caminho se necessário
+RUN CGO_ENABLED=0 GOOS=linux go build -o whodo-api-categories ./cmd/myapp
+
+# Etapa final: imagem mínima para rodar o app
 FROM alpine:latest
 
 RUN apk --no-cache add ca-certificates
 
 WORKDIR /root/
 
-COPY --from=builder /app/whodo-api-categories/myapp .
+COPY --from=builder /app/whodo-api-categories .
 
 EXPOSE 8040
 
-CMD ["./myapp"]
+CMD ["./whodo-api-categories"]
