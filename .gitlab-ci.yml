@@ -1,9 +1,21 @@
 stages:
+  - test
   - build
   - deploy
 
 variables:
   DOCKER_IMAGE: "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME"
+
+test:
+  stage: test
+  image: golang:1.21
+  before_script:
+    - go mod download
+  script:
+    - go test -v ./internal/presentation/controllers/v1/...
+  only:
+    - main
+    - master
 
 build:
   stage: build
