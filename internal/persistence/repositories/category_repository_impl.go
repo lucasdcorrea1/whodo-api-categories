@@ -4,9 +4,9 @@ import (
 	// "GoModuleCommon/domain/models"
 	"fmt"
 
-	"GoModuleCategories/internal/domain/models"
-	"GoModuleCategories/internal/domain/repository"
-	"GoModuleCategories/internal/persistence/database"
+	"gitlab.com/whodo-projects/saas/whodo-api-categories/internal/domain/models"
+	"gitlab.com/whodo-projects/saas/whodo-api-categories/internal/domain/repository"
+	"gitlab.com/whodo-projects/saas/whodo-api-categories/internal/persistence/database"
 
 	"gorm.io/gorm"
 )

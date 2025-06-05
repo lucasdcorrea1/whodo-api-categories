@@ -1,4 +1,4 @@
-module GoModuleCategories
+module gitlab.com/whodo-projects/saas/whodo-api-categories 
 
 go 1.22
 

@@ -3,7 +3,7 @@ package services
 import (
 	"errors"
 
-	"GoModuleCategories/internal/domain/models"
+	"gitlab.com/whodo-projects/saas/whodo-api-categories/internal/domain/models"
 
 	"github.com/gin-gonic/gin"
 )

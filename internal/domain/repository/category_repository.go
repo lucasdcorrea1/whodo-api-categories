@@ -1,6 +1,6 @@
 package repository
 
-import "GoModuleCategories/internal/domain/models"
+import "gitlab.com/whodo-projects/saas/whodo-api-categories/internal/domain/models"
 
 // import models "GoModuleCommon/domain/models"
 

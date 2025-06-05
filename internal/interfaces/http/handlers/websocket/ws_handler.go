@@ -4,7 +4,7 @@ import (
 	"log"
 	"net/http"
 
-	"GoModuleCategories/internal/interfaces/http/handlers/websocket/hub"
+	"gitlab.com/whodo-projects/saas/whodo-api-categories/internal/interfaces/http/handlers/websocket/hub"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gorilla/websocket"

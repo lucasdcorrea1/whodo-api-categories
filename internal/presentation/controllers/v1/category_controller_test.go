@@ -7,8 +7,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"GoModuleCategories/internal/domain/models"
-	"GoModuleCategories/internal/interfaces/http/handlers/websocket/hub"
+	"gitlab.com/whodo-projects/saas/whodo-api-categories/internal/domain/models"
+	"gitlab.com/whodo-projects/saas/whodo-api-categories/internal/interfaces/http/handlers/websocket/hub"
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
@@ -209,4 +209,4 @@ func TestListCategoriesRoute(t *testing.T) {
 	err := json.Unmarshal(w.Body.Bytes(), &response)
 	assert.NoError(t, err)
 	assert.NotEmpty(t, response)
-} 
+}

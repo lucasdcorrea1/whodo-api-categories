@@ -2,8 +2,8 @@ package usecases
 
 import (
 	// models "GoModuleCommon/domain/models"
-	"GoModuleCategories/internal/domain/models"
-	"GoModuleCategories/internal/domain/repository"
+	"gitlab.com/whodo-projects/saas/whodo-api-categories/internal/domain/models"
+	"gitlab.com/whodo-projects/saas/whodo-api-categories/internal/domain/repository"
 )
 
 type CategoryUseCase interface {

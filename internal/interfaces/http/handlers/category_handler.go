@@ -2,13 +2,14 @@ package handlers
 
 import (
 	// "GoModuleCommon/domain/models"
-	"GoModuleCategories/internal/application/usecases"
-	"GoModuleCategories/internal/domain/models"
-	"GoModuleCategories/internal/infra/services/websocketservice"
-	"GoModuleCategories/internal/interfaces/http/handlers/websocket/hub"
 	"encoding/json"
 	"net/http"
 	"strconv"
+
+	"gitlab.com/whodo-projects/saas/whodo-api-categories/internal/application/usecases"
+	"gitlab.com/whodo-projects/saas/whodo-api-categories/internal/domain/models"
+	"gitlab.com/whodo-projects/saas/whodo-api-categories/internal/infra/services/websocketservice"
+	"gitlab.com/whodo-projects/saas/whodo-api-categories/internal/interfaces/http/handlers/websocket/hub"
 
 	"github.com/gin-gonic/gin"
 )

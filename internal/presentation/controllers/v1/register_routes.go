@@ -1,8 +1,8 @@
 package v1
 
 import (
-	"GoModuleCategories/internal/application/usecases"
-	"GoModuleCategories/internal/interfaces/http/handlers/websocket/hub"
+	"gitlab.com/whodo-projects/saas/whodo-api-categories/internal/application/usecases"
+	"gitlab.com/whodo-projects/saas/whodo-api-categories/internal/interfaces/http/handlers/websocket/hub"
 
 	"github.com/gin-gonic/gin"
 )
