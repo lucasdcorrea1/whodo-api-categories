@@ -1,57 +1,71 @@
-# Whodo API Categories
+﻿# whodo-api-categories
 
-## Test Coverage
+[![Go](https://img.shields.io/badge/Go-1.22-00ADD8?logo=go&logoColor=white)](https://go.dev/)
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Este documento descreve como gerar e visualizar relatórios de cobertura de testes para o projeto.
+Whodo Categories API — Go microservice for hierarchical category taxonomies.
 
-### Gerando Relatório de Cobertura
+> Part of the [Whodo](https://whodo.com.br/) microservices suite.
 
-1. **Gerar arquivo de cobertura**
-   ```bash
-   go test -coverprofile=coverage ./...
-   ```
+## Architecture
 
-2. **Visualizar cobertura no terminal**
-   ```bash
-   go test -cover ./...
-   ```
+Clean Architecture layout under `internal/`:
 
-3. **Gerar relatório HTML padrão (abre no navegador)**
-   ```bash
-   go tool cover -html=coverage
-   ```
+```
+.
+â”œâ”€â”€ cmd/                # Service entry point
+â”œâ”€â”€ internal/
+â”‚   â”œâ”€â”€ app/            # Composition root
+â”‚   â”œâ”€â”€ domain/         # Domain entities and contracts
+â”‚   â”œâ”€â”€ interfaces/     # Inbound adapters (HTTP, MQ)
+â”‚   â””â”€â”€ presentation/   # Request/response shaping
+â”œâ”€â”€ scripts/            # Operational helpers
+â”œâ”€â”€ shared/             # Cross-cutting helpers
+â”œâ”€â”€ Dockerfile          # Container build
+â”œâ”€â”€ Procfile            # Process definition
+â””â”€â”€ .gitlab-ci.yml      # GitLab CI pipeline
+```
 
-4. **Gerar relatório detalhado por função**
-   ```bash
-   go tool cover -func=coverage
-   ```
+> The exact subfolders under `internal/` may vary â€” check the repository for the authoritative layout.
 
-5. **Gerar relatório HTML bonito e interativo (recomendado)**
-   ```bash
-   # Instalar gocover
-   go install github.com/axw/gocov/gocov@latest
-   go install github.com/matm/gocov-html@latest
-   
-   # Gerar relatório
-   gocov test ./... | gocov-html > coverage.html
-   ```
+## Requirements
 
-### Interpretando os Resultados
+- [Go](https://go.dev/dl/) **1.22+**
+- A running Postgres instance (or the database your service uses)
 
-- O relatório HTML mostra:
-  - Verde: código coberto pelos testes
-  - Vermelho: código não coberto pelos testes
-  - Cinza: código que não precisa de cobertura (comentários, etc.)
+## Getting started
 
-- A cobertura é calculada por:
-  - Pacotes
-  - Arquivos
-  - Funções
-  - Linhas de código
+```bash
+git clone https://github.com/lucasdcorrea1/whodo-api-categories.git
+cd whodo-api-categories
+cp .env.example .env  # if available
+go run ./cmd
+```
 
-### Dicas
+## Environment variables
 
-- Execute os testes regularmente para manter a cobertura atualizada
-- Foque em aumentar a cobertura das áreas críticas do código
-- Use o relatório HTML para identificar áreas que precisam de mais testes
-- O relatório do gocov-html oferece uma interface mais moderna e interativa 
+The service is configured via `.env`. Check the startup code under `internal/` for the authoritative list of variables â€” typical values include:
+
+```env
+DB_DSN=host=localhost user=postgres password=postgres dbname=whodo port=5432 sslmode=disable
+HTTP_PORT=8080
+AUTH_API_URL=https://api.example.com/auth
+```
+
+## Docker
+
+```bash
+docker build \
+  --build-arg GITLAB_USERNAME=$GITLAB_USERNAME \
+  --build-arg GITLAB_TOKEN=$GITLAB_TOKEN \
+  -t whodo-api-categories .
+
+docker run -p 8080:8080 --env-file .env whodo-api-categories
+```
+
+## Author
+
+**Lucas Damas Correa**
+- GitHub: [@lucasdcorrea1](https://github.com/lucasdcorrea1)
+- LinkedIn: [lucas-damas](https://www.linkedin.com/in/lucas-damas/)
